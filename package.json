@@ -21,6 +21,7 @@
   "homepage": "https://github.com/RosKozBigBoss/folklore#readme",
   "dependencies": {
     "express": "^5.1.0",
+    "sqlite3": "^6.0.1",
     "uuid": "^13.0.0"
   }
 }
