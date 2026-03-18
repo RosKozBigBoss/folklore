@@ -9,6 +9,14 @@ document.addEventListener('DOMContentLoaded', () => {
     const filterRegion = document.getElementById('filter-region');
     const sortAuthenticity = document.getElementById('sort-authenticity');
 
+    const regionMapping = {
+        'Shop': 'Шопски регион',
+        'Pirin': 'Пирински регион',
+        'Thracian': 'Тракийски регион',
+        'Rhodope': 'Родопски регион',
+        'Northern': 'Северен регион'
+    };
+
     let musicHistory = [];
 
     async function fetchHistory() {
@@ -41,9 +49,10 @@ document.addEventListener('DOMContentLoaded', () => {
         historyBody.innerHTML = '';
         filteredHistory.forEach(item => {
             const row = document.createElement('tr');
+            const regionDisplayName = regionMapping[item.region] || item.region;
             row.innerHTML = `
                 <td style="border: 1px solid #ccc; padding: 0.5em;">${item.description}</td>
-                <td style="border: 1px solid #ccc; padding: 0.5em;">${item.region}</td>
+                <td style="border: 1px solid #ccc; padding: 0.5em;">${regionDisplayName}</td>
                 <td style="border: 1px solid #ccc; padding: 0.5em;">${item.score}</td>
                 <td style="border: 1px solid #ccc; padding: 0.5em;"><audio controls src="${item.audioUrl}"></audio></td>
             `;
@@ -55,7 +64,7 @@ document.addEventListener('DOMContentLoaded', () => {
         e.preventDefault();
 
         resultsDiv.style.display = 'block';
-        statusSpan.textContent = 'Processing...';
+        statusSpan.textContent = 'Обработка...';
         scoreSpan.textContent = '';
         elementsUl.innerHTML = '';
         playerDiv.innerHTML = '';
@@ -92,7 +101,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             fetchHistory(); // Refresh history
         } catch (error) {
-            statusSpan.textContent = 'Failed';
+            statusSpan.textContent = 'Неуспешно';
             console.error('There was a problem with the fetch operation:', error);
         }
     });
