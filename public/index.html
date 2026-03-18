@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bg">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HiTsHoP Folklore - Music Generation</title>
+    <title>HiTsHoP Folklore - Музикално генериране</title>
     <style>
         body { font-family: sans-serif; margin: 2em; }
         .container { max-width: 800px; margin: 0 auto; }
@@ -17,35 +17,35 @@
 </head>
 <body>
     <div class="container">
-        <h1>Bulgarian Music Generation</h1>
+        <h1>Генериране на българска фолклорна музика</h1>
         <form id="generation-form">
             <div class="form-group">
-                <label for="description">Describe your music:</label>
-                <textarea id="description" name="description" rows="3" placeholder="e.g., 'Traditional shop region folk dance with gaida and tupan for winter celebration'"></textarea>
+                <label for="description">Опишете вашата музика:</label>
+                <textarea id="description" name="description" rows="3" placeholder="напр. 'Традиционно шопско хоро с гайда и тъпан за зимен празник'"></textarea>
             </div>
             <div class="form-group">
-                <label for="region">Region:</label>
+                <label for="region">Регион:</label>
                 <select id="region" name="region">
-                    <option value="Shop">Shop Region</option>
-                    <option value="Pirin">Pirin Region</option>
-                    <option value="Thracian">Thracian Region</option>
-                    <option value="Rhodope">Rhodope Region</option>
-                    <option value="Northern">Northern Region</option>
+                    <option value="Shop">Шопски регион</option>
+                    <option value="Pirin">Пирински регион</option>
+                    <option value="Thracian">Тракийски регион</option>
+                    <option value="Rhodope">Родопски регион</option>
+                    <option value="Northern">Северен регион</option>
                 </select>
             </div>
             <div class="form-group">
-                <label>Instruments:</label>
+                <label>Инструменти:</label>
                 <div>
-                    <input type="checkbox" id="gaida" name="instruments" value="gaida"> <label for="gaida">Gaida</label>
-                    <input type="checkbox" id="kaval" name="instruments" value="kaval"> <label for="kaval">Kaval</label>
-                    <input type="checkbox" id="gadulka" name="instruments" value="gadulka"> <label for="gadulka">Gadulka</label>
-                    <input type="checkbox" id="tupan" name="instruments" value="tupan"> <label for="tupan">Tupan</label>
-                    <input type="checkbox" id="tambura" name="instruments" value="tambura"> <label for="tambura">Tambura</label>
-                    <input type="checkbox" id="zurla" name="instruments" value="zurla"> <label for="zurla">Zurla</label>
+                    <input type="checkbox" id="gaida" name="instruments" value="gaida"> <label for="gaida">Гайда</label>
+                    <input type="checkbox" id="kaval" name="instruments" value="kaval"> <label for="kaval">Кавал</label>
+                    <input type="checkbox" id="gadulka" name="instruments" value="gadulka"> <label for="gadulka">Гъдулка</label>
+                    <input type="checkbox" id="tupan" name="instruments" value="tupan"> <label for="tupan">Тъпан</label>
+                    <input type="checkbox" id="tambura" name="instruments" value="tambura"> <label for="tambura">Тамбура</label>
+                    <input type="checkbox" id="zurla" name="instruments" value="zurla"> <label for="zurla">Зурла</label>
                 </div>
             </div>
             <div class="form-group">
-                <label for="rhythm">Rhythm:</label>
+                <label for="rhythm">Ритъм:</label>
                 <select id="rhythm" name="rhythm">
                     <option value="7/8">7/8</option>
                     <option value="11/8">11/8</option>
@@ -53,34 +53,34 @@
                 </select>
             </div>
             <div class="form-group">
-                <label for="duration">Duration (seconds):</label>
+                <label for="duration">Продължителност (секунди):</label>
                 <input type="number" id="duration" name="duration" min="30" max="600" value="60">
             </div>
             <div class="form-group">
-                <label for="authenticity">Cultural Authenticity:</label>
+                <label for="authenticity">Културна автентичност:</label>
                 <select id="authenticity" name="authenticity">
-                    <option value="High">High</option>
-                    <option value="Medium">Medium</option>
-                    <option value="Low">Low</option>
+                    <option value="High">Висока</option>
+                    <option value="Medium">Средна</option>
+                    <option value="Low">Ниска</option>
                 </select>
             </div>
             <div class="form-group">
-                <label for="style">Style:</label>
+                <label for="style">Стил:</label>
                 <select id="style" name="style">
-                    <option value="Traditional">Traditional</option>
-                    <option value="Fusion">Fusion</option>
-                    <option value="Contemporary">Contemporary</option>
+                    <option value="Traditional">Традиционен</option>
+                    <option value="Fusion">Фюжън</option>
+                    <option value="Contemporary">Съвременен</option>
                 </select>
             </div>
-            <button type="submit">Generate</button>
+            <button type="submit">Генерирай</button>
         </form>
 
         <div id="results" style="display: none;">
-            <h2>Generation Results</h2>
-            <p><strong>Status:</strong> <span id="status"></span></p>
-            <p><strong>Cultural Authenticity Score:</strong> <span id="score"></span></p>
+            <h2>Резултати от генерирането</h2>
+            <p><strong>Статус:</strong> <span id="status"></span></p>
+            <p><strong>Рейтинг на културна автентичност:</strong> <span id="score"></span></p>
             <div>
-                <strong>Traditional Elements Detected:</strong>
+                <strong>Открити традиционни елементи:</strong>
                 <ul id="elements"></ul>
             </div>
             <div id="player"></div>
@@ -89,30 +89,30 @@
     <script src="app.js"></script>
 
     <div class="container" style="margin-top: 2em;">
-        <h2>Music Library</h2>
+        <h2>Музикална библиотека</h2>
         <div class="form-group">
-            <label for="filter-region">Filter by region:</label>
+            <label for="filter-region">Филтриране по регион:</label>
             <select id="filter-region">
-                <option value="All">All</option>
-                <option value="Shop">Shop Region</option>
-                <option value="Pirin">Pirin Region</option>
-                <option value="Thracian">Thracian Region</option>
-                <option value="Rhodope">Rhodope Region</option>
-                <option value="Northern">Northern Region</option>
+                <option value="All">Всички</option>
+                <option value="Shop">Шопски регион</option>
+                <option value="Pirin">Пирински регион</option>
+                <option value="Thracian">Тракийски регион</option>
+                <option value="Rhodope">Родопски регион</option>
+                <option value="Northern">Северен регион</option>
             </select>
-            <label for="sort-authenticity">Sort by authenticity:</label>
+            <label for="sort-authenticity">Сортиране по автентичност:</label>
             <select id="sort-authenticity">
-                <option value="desc">Descending</option>
-                <option value="asc">Ascending</option>
+                <option value="desc">Низходящо</option>
+                <option value="asc">Възходящо</option>
             </select>
         </div>
         <table id="history-table" style="width: 100%; border-collapse: collapse;">
             <thead>
                 <tr>
-                    <th style="border: 1px solid #ccc; padding: 0.5em;">Description</th>
-                    <th style="border: 1px solid #ccc; padding: 0.5em;">Region</th>
-                    <th style="border: 1px solid #ccc; padding: 0.5em;">Authenticity Score</th>
-                    <th style="border: 1px solid #ccc; padding: 0.5em;">Audio</th>
+                    <th style="border: 1px solid #ccc; padding: 0.5em;">Описание</th>
+                    <th style="border: 1px solid #ccc; padding: 0.5em;">Регион</th>
+                    <th style="border: 1px solid #ccc; padding: 0.5em;">Рейтинг на автентичност</th>
+                    <th style="border: 1px solid #ccc; padding: 0.5em;">Аудио</th>
                 </tr>
             </thead>
             <tbody id="history-body"></tbody>
